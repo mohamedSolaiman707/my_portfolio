@@ -1210,6 +1210,7 @@
                 await addDoc(collection(db, "projects"), data);
                 showToast("New project published successfully!");
             }
+            try { localStorage.removeItem('portfolio_projects_cache_v2'); } catch(e){}
             resetForm();
             loadAdminProjects();
         } catch (err) {
@@ -1287,6 +1288,7 @@
                     if (confirm(`Are you sure you want to delete "${p.appName || 'this project'}"? This action cannot be undone.`)) {
                         try {
                             await deleteDoc(doc(db, "projects", docSnap.id));
+                            try { localStorage.removeItem('portfolio_projects_cache_v2'); } catch(e){}
                             showToast("Project deleted successfully.");
                             loadAdminProjects();
                         } catch (e) {
@@ -1468,6 +1470,8 @@
                 fileSize: selectedCvFile.size,
                 updatedAt: new Date().toISOString()
             }, { merge: true });
+
+            try { localStorage.removeItem('portfolio_resume_cache_v2'); } catch(e){}
 
             showToast("Resume saved directly into Firestore successfully!");
             cvProgressText.innerHTML = `<span style="color:#10b981;"><i class="fa-solid fa-circle-check"></i> Live in Firestore document!</span>`;

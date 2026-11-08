@@ -2702,21 +2702,198 @@
         Reserved.</p>
 </footer>
 
-<script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import { getFirestore, collection, getDocs, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+<script>
+    // 0-Latency High-Performance Architecture: Instant Seed Data + LocalStorage + Lightweight Background Sync
+    // Eliminates 500KB external Firebase SDK blocking delays on mobile networks.
+    const CACHE_KEY_PROJECTS = 'portfolio_projects_cache_v2';
+    const CACHE_KEY_RESUME = 'portfolio_resume_cache_v2';
+    const FIRESTORE_PROJECTS_URL = 'https://firestore.googleapis.com/v1/projects/portfolio-9fd63/databases/(default)/documents/projects';
+    const FIRESTORE_RESUME_URL = 'https://firestore.googleapis.com/v1/projects/portfolio-9fd63/databases/(default)/documents/settings/resume';
 
-    const firebaseConfig = {
-        apiKey: "AIzaSyAFGihdfZEWJM7iJYh45wRWYCYphVG4-G0",
-        authDomain: "portfolio-9fd63.firebaseapp.com",
-        projectId: "portfolio-9fd63",
-        storageBucket: "portfolio-9fd63.appspot.com",
-        messagingSenderId: "562837517190",
-        appId: "1:562837517190:web:173b5edb9f4ebdafdf7207"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
+    const DEFAULT_PROJECTS = [
+    {
+        "id": "5DjeRosMkvGYEGFjWtx4",
+        "data": {
+            "status": "Completed",
+            "featured": true,
+            "updatedAt": "2026-11-04T15:09:57.320Z",
+            "screenshots": [
+                "https://i.ibb.co/1tpKGr2j/image.png",
+                "https://i.ibb.co/wNbBW4SG/image.png",
+                "https://i.ibb.co/cKTY9Q1h/image.png"
+            ],
+            "category": "Commercial",
+            "downloadLink": "https://al-sami-auto.vercel.app/",
+            "videoLink": "https://al-sami-auto.vercel.app/",
+            "problem": "تعتمد معظم معارض السيارات وشركات البيع بالتقسيط على المعاملات الورقية والجداول المنفصلة لإدارة المخزون، متابعة الأقساط، وحسابات المستثمرين. يؤدي هذا الأسلوب اليدوي إلى أخطاء حسابية في مبالغ العقود والأرباح، صعوبة تتبع الدفعات المتأخرة، غياب الشفافية مع المستثمرين بشأن رأس المال والأرباح، فضلاً عن التباين بين دفتر الحسابات وسندات القبض والصرف.",
+            "techStack": "Flutter | Supabase | Provider",
+            "githubLink": "",
+            "appName": "Al-Sami Auto",
+            "solution": "يقدم نظام Car System Management حلاً مركزياً متكاملاً لإدارة معارض السيارات وعقود التمويل والتقسيط بكفاءة عالية. يجمع النظام بين إدارة حظيرة السيارات (Inventory)، إدارة العملاء (CRM)، توليد ومتابعة عقود البيع والتقسيط، المحاسبة المالية الكاملة (سندات، قيود اليومية، ميزان المراجعة)، وبوابة خاصة بالمستثمرين لمتابعة استثماراتهم وأرباحهم لحظياً عبر بيئة آمنة وسريعة باستخدام Flutter و Supabase.",
+            "platforms": "",
+            "coverImage": "https://i.ibb.co/C5zVqJPM/image.png",
+            "tagline": "",
+            "createdAt": "2026-09-29T02:03:37.552Z"
+        }
+    },
+    {
+        "id": "hCI0DITQJ3kOctOdz3ii",
+        "data": {
+            "featured": true,
+            "status": "Completed",
+            "category": "Commercial",
+            "platforms": "",
+            "problem": "تواجه مكاتب وشركات التسويق العقاري التقليدية فوضى في إدارة البيانات اليومية؛ حيث تعتمد عادةً على دفاتر ورقية، ومحادثات واتساب مشتتة، وملفات إكسل غير مترابطة لمتابعة طلبات المشترين، وعروض الملاك، ومواعيد المعاينات الميدانية. ينتج عن ذلك ضياع فرص بيع محققة، وبطء في الرد على العملاء، وصعوبة مطابقة طلبات المشترين بالمخزون العقاري المتاح في الوقت المناسب، فضلًا عن غياب الرؤية الواضحة للإدارة لمتابعة أداء الموظفين.",
+            "downloadLink": "https://elhamdrealestate.vercel.app",
+            "createdAt": "2026-09-24T15:42:43.166Z",
+            "appName": "الحمد للتطوير العقاري",
+            "videoLink": "https://elhamdrealestate.vercel.app",
+            "githubLink": "",
+            "solution": "تم بناء وتطوير منصة رقمية متكاملة لإدارة العقارات وخدمة العملاء (Enterprise Real Estate & CRM Platform) لتوحيد دورة البيع بالكامل في نظام مركزي ذكي. يجمع النظام بين واجهة عامة عصرية مدعومة بمساعد ذكي (AI) للرد على استفسارات العملاء وجلب الطلبات على مدار الساعة، ولوحة تحكم إدارية متقدمة للموظفين تدعم المطابقة التلقائية الذكية بين متطلبات المشتري ومخزون العقارات، وجدولة المعاينات الميدانية، والأرشفة التلقائية للمخزون المباع، مع اعتماد تقنية التخزين المؤقت الفوري (SWR) لضمان سرعة فائقة في التصفح وسلاسة العمل من الهاتف أو الكمبيوتر.",
+            "updatedAt": "2026-11-04T15:18:26.641Z",
+            "screenshots": [
+                "https://i.ibb.co/hF1Bq6K5/image.png",
+                "https://i.ibb.co/Sw0bNd3n/image.png",
+                "https://i.ibb.co/vCPRZQ2s/image.png",
+                "https://i.ibb.co/MDvF9yK0/image.png",
+                "https://i.ibb.co/LfGY8LR/image.png",
+                "https://i.ibb.co/dwcCWqcw/image.png",
+                "https://i.ibb.co/3yCpKhn6/image.png",
+                "https://i.ibb.co/992n16C2/image.png"
+            ],
+            "techStack": "Flutter (Web & Mobile) | Supabase (PostgreSQL) | SWR Caching | REST API",
+            "tagline": "سكنك عندنا",
+            "coverImage": "https://i.ibb.co/RGbpnx2z/image.png"
+        }
+    },
+    {
+        "id": "IEoTAPOFVz0fj6egkoL5",
+        "data": {
+            "videoLink": "https://harafi.vercel.app/landing",
+            "coverImage": "https://i.ibb.co/zW67T316/image.png",
+            "tagline": "حرفي | صنايعي تثق فيه",
+            "status": "Completed",
+            "updatedAt": "2026-11-04T15:09:45.998Z",
+            "githubLink": "",
+            "techStack": "Flutter | Supabase | Provider",
+            "screenshots": [
+                "https://i.ibb.co/Q7vqN42g/image.png",
+                "https://i.ibb.co/Ldnkp9TQ/image.png",
+                "https://i.ibb.co/QsrbgPP/image.png",
+                "https://i.ibb.co/DDQm4bNY/image.png",
+                "https://i.ibb.co/wFGbpxqB/image.png",
+                "https://i.ibb.co/6RnNr0my/image.png"
+            ],
+            "appName": "Harafi",
+            "solution": "Harafi provides a centralized platform that connects customers with technicians across multiple home service categories. Customers can describe their problem, find suitable technicians, review their profiles and service details, and submit service requests through the app, creating a more organized and transparent experience.",
+            "platforms": "",
+            "downloadLink": "https://harafi.vercel.app/landing",
+            "createdAt": "2026-09-16T21:08:46.417Z",
+            "category": "Commercial",
+            "problem": "Customers often struggle to find reliable technicians for home maintenance services. The process is usually informal, with limited information about technicians, unclear service costs, and difficulty finding the right professional for a specific problem.",
+            "featured": true
+        }
+    },
+    {
+        "id": "MiMYttE8qJKNBZfctJjX",
+        "data": {
+            "status": "Completed",
+            "featured": false,
+            "updatedAt": "2026-09-07T15:18:39.814Z",
+            "category": "Freelance",
+            "videoLink": "https://youtu.be/qj8cBPpaWpc",
+            "problem": "",
+            "screenshots": [],
+            "techStack": "",
+            "appName": "Repair System",
+            "coverImage": "https://i.ibb.co/qFszXqv0/repair.png",
+            "downloadLink": "",
+            "solution": "",
+            "platforms": "",
+            "tagline": "سيستم إدارة مراكز صيانة الشاشات TV",
+            "githubLink": "",
+            "createdAt": "2026-09-07T15:18:39.814Z"
+        }
+    },
+    {
+        "id": "hWXRJUaZn8JCBrny0XtF",
+        "data": {
+            "status": "Completed",
+            "problem": "في عالم السوشيال ميديا الحالي، المستخدمين دايمًا تحت ضغط إنهم يظهروا بصورة مثالية قدام الناس. معظم المنصات مبنية على الهوية، عدد المتابعين، والتفاعل العلني، وده بيخلي التعبير عن المشاعر الحقيقية أو المشاكل الشخصية حاجة صعبة.\n\nبسبب ده، ناس كتير بتكتم جواها أفكارها ومشاكلها، وبتتجنب مشاركة تجاربها الحساسة، وده بيخليهم يحسوا بالعزلة أو إن محدش فاهمهم.\n\nكمان، أغلب المنصات بتركز على الأرقام (لايكات ومشاهدات) أكتر من التواصل الحقيقي، وده بيخلي التفاعل سطحي بدل ما يكون إنساني وفعّال.",
+            "platforms": "Android",
+            "downloadLink": "https://apkpure.com/p/com.ahky.app",
+            "featured": true,
+            "screenshots": [
+                "https://i.ibb.co/0pRP3HGv/776shots-so.png",
+                "https://i.ibb.co/HDbxz4jt/355shots-so.png",
+                "https://i.ibb.co/mFgHJdVH/134shots-so.png",
+                "https://i.ibb.co/6JqFKnsf/373shots-so.png",
+                "https://i.ibb.co/wh2p23SG/195shots-so.png"
+            ],
+            "category": "Personal",
+            "createdAt": "2026-04-07T23:32:54.627Z",
+            "appName": "احكي",
+            "githubLink": "https://github.com/mohamedSolaiman11/ahki",
+            "updatedAt": "2026-09-06T12:49:34.244Z",
+            "videoLink": "https://youtu.be/mx1c_1v1MPc?si=oGdfE-BpQ37nAhOj",
+            "coverImage": "https://i.ibb.co/wh2p23SG/195shots-so.png",
+            "tagline": "احكي... واحنا نسمعك",
+            "solution": "تطبيق \"احكي - Ahki\" هو منصة اجتماعية مجهولة الهوية، مصممة لتوفير مساحة آمنة للمستخدمين يقدروا فيها يعبروا عن مشاعرهم وتجاربهم بحرية، بدون خوف من الحكم أو الانتقاد.\n\nبيعتمد التطبيق على فكرة بناء تواصل إنساني حقيقي، من خلال استبدال اللايك التقليدي بتفاعل \"حاسس بيك\"، وتسليط الضوء على المنشورات اللي محتاجة دعم عشان يضمن إن محدش يتساب لوحده.\n\nكمان بيقدم نظام عرض ذكي للمحتوى (ليك – تريند – بدون رد) علشان يوصل لكل مستخدم المحتوى اللي يهمه ويشبه حالته.\n\nمن خلال دمج تجربة مستخدم عصرية مع مبادئ من علم النفس السلوكي، التطبيق بيشجع المستخدمين على المشاركة، التفاعل، ودعم بعض، وده بيخلق بيئة رقمية أكثر صدق وإنسانية.\n\nتم تطوير التطبيق باستخدام Flutter و Supabase مع Clean Architecture لضمان الأداء العالي وقابلية التوسع.",
+            "techStack": "Flutter | Supabase | Provider | BLOC"
+        }
+    },
+    {
+        "id": "InoV5XvuYRXE6wVrTFXs",
+        "data": {
+            "githubLink": "",
+            "solution": "Nursera provides a centralized mobile solution that helps nurseries manage attendance, payments, child records, and parent communication in one simple system, making daily operations more efficient, accurate, and easier to manage.",
+            "techStack": "Flutter | Supabase | Provider",
+            "problem": "Many nurseries rely on manual processes or disconnected tools to manage attendance, payments, child records, and communication with parents. This often leads to wasted time, human errors, and difficulty in organizing daily operations.",
+            "coverImage": "https://i.ibb.co/35gvNkrS/974shots-so.png",
+            "updatedAt": "2026-04-01T11:28:40.774Z",
+            "downloadLink": "https://apkpure.com/p/com.nursera.app",
+            "videoLink": "https://youtu.be/c9IpA0fvpH4?si=I5Dc1DVqZq5huxHt",
+            "featured": true,
+            "category": "Commercial",
+            "status": "Completed",
+            "appName": "Nursera",
+            "createdAt": "2026-03-26T17:04:52.681Z",
+            "tagline": "Nursera helps nurseries manage children, attendance, payments, reports, and parent communication in one smart app.",
+            "screenshots": [
+                "https://i.ibb.co/rfQNbcs6/708shots-so.png",
+                "https://i.ibb.co/2YcSpgJb/581shots-so.png",
+                "https://i.ibb.co/JFy0MQ3L/406shots-so.png",
+                "https://i.ibb.co/BHx3WzJL/899shots-so-1.png",
+                "https://i.ibb.co/gbysZ5jJ/962shots-so.png",
+                "https://i.ibb.co/6JXqCjGR/292shots-so.png",
+                "https://i.ibb.co/qH917GY/384shots-so.png",
+                "https://i.ibb.co/sJHBnGKm/899shots-so.png",
+                "https://i.ibb.co/ZR3DHXD1/745shots-so.png",
+                "https://i.ibb.co/5hNgQ1sb/315shots-so.png",
+                "https://i.ibb.co/9k66gN9L/918shots-so.png",
+                "https://i.ibb.co/RnkK8BT/917shots-so.png",
+                "https://i.ibb.co/JwKyWwNS/230shots-so.png",
+                "https://i.ibb.co/jP9f8zW7/806shots-so.png",
+                "https://i.ibb.co/ns0Kbh3F/967shots-so.png",
+                "https://i.ibb.co/fGv9T0pV/206shots-so.png",
+                "https://i.ibb.co/fzLCRVXz/109shots-so.png",
+                "https://i.ibb.co/spWX0CcL/214shots-so.png",
+                "https://i.ibb.co/GfXDBDkP/467shots-so.png",
+                "https://i.ibb.co/pB4CHVHy/638shots-so.png",
+                "https://i.ibb.co/XfM77p85/298shots-so.png",
+                "https://i.ibb.co/YFHHksQs/878shots-so.png",
+                "https://i.ibb.co/6zgCv74/345shots-so.png",
+                "https://i.ibb.co/d0rQ3cYr/427shots-so.png",
+                "https://i.ibb.co/609pwPP9/219shots-so.png",
+                "https://i.ibb.co/BKdMPzL5/266shots-so.png",
+                "https://i.ibb.co/35gvNkrS/974shots-so.png",
+                "https://i.ibb.co/GvRrpW14/556shots-so.png",
+                "https://i.ibb.co/5gcYKvQQ/135shots-so.png"
+            ],
+            "platforms": "Android"
+        }
+    }
+];
 
     const translations = {
         en: {
@@ -2922,27 +3099,68 @@
         };
     });
 
-    async function loadProjects() {
-        const container = document.getElementById("firestoreProjects");
-        if (!container) return;
+    // Helper: Parse Firestore REST JSON values into clean JS values
+    function parseFirestoreValue(v) {
+        if (!v) return null;
+        if (v.stringValue !== undefined) return v.stringValue;
+        if (v.booleanValue !== undefined) return v.booleanValue;
+        if (v.integerValue !== undefined) return parseInt(v.integerValue);
+        if (v.arrayValue !== undefined) return (v.arrayValue.values || []).map(parseFirestoreValue);
+        if (v.mapValue !== undefined) {
+            const res = {};
+            for (let k in v.mapValue.fields) res[k] = parseFirestoreValue(v.mapValue.fields[k]);
+            return res;
+        }
+        return v;
+    }
+
+    function parseFirestoreDocument(doc) {
+        const id = doc.name.split('/').pop();
+        const fields = doc.fields || {};
+        const data = {};
+        for (let k in fields) data[k] = parseFirestoreValue(fields[k]);
+        return { id, data };
+    }
+
+    // 1. Initial State: Load from localStorage or instant fallback Seed Data (0ms latency!)
+    function getInitialProjects() {
         try {
-            const querySnapshot = await getDocs(collection(db, "projects"));
-            allProjectsData = [];
-            querySnapshot.forEach((docSnap) => {
-                allProjectsData.push({
-                    id: docSnap.id,
-                    data: docSnap.data()
-                });
-            });
-            renderFilteredProjects();
+            const raw = localStorage.getItem(CACHE_KEY_PROJECTS);
+            if (raw) {
+                const parsed = JSON.parse(raw);
+                if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+            }
+        } catch (e) {
+            console.warn("Could not read cached projects:", e);
+        }
+        return DEFAULT_PROJECTS;
+    }
+
+    allProjectsData = getInitialProjects();
+
+    // 2. Background Sync from Firestore REST API (Lightweight, ~12KB, no 500KB JS library)
+    async function syncProjectsBackground() {
+        try {
+            const res = await fetch(FIRESTORE_PROJECTS_URL);
+            if (!res.ok) return;
+            const json = await res.json();
+            if (!json.documents || !Array.isArray(json.documents)) return;
+
+            const freshList = json.documents.map(parseFirestoreDocument);
+            freshList.sort((a, b) => (b.data.createdAt || '').localeCompare(a.data.createdAt || ''));
+
+            // Check if fresh data is different from current memory data
+            const currentHash = JSON.stringify(allProjectsData.map(p => ({ id: p.id, u: p.data.updatedAt, c: p.data.createdAt, n: p.data.appName })));
+            const freshHash = JSON.stringify(freshList.map(p => ({ id: p.id, u: p.data.updatedAt, c: p.data.createdAt, n: p.data.appName })));
+
+            localStorage.setItem(CACHE_KEY_PROJECTS, JSON.stringify(freshList));
+
+            if (currentHash !== freshHash) {
+                allProjectsData = freshList;
+                renderFilteredProjects();
+            }
         } catch (err) {
-            console.error("Firebase Error:", err);
-            container.innerHTML = `
-            <div style="text-align:center; padding: 40px; color: #ef4444;">
-                <i class="fa-solid fa-triangle-exclamation" style="font-size: 2rem; margin-bottom: 10px;"></i>
-                <p>Failed to load projects from Firestore.</p>
-            </div>
-        `;
+            console.warn("Background projects sync:", err);
         }
     }
 
@@ -2950,7 +3168,7 @@
         const container = document.getElementById("firestoreProjects");
         if (!container) return;
 
-        if (allProjectsData.length === 0) {
+        if (!allProjectsData || allProjectsData.length === 0) {
             return;
         }
 
@@ -2966,11 +3184,21 @@
                 <i class="fa-solid fa-folder-open" style="font-size: 2.8rem; color: var(--primary-light); margin-bottom: 15px; display:block;"></i>
                 <p style="color: var(--text-dim); font-size: 1.1rem; font-weight: 600;">${translations[currentLang].no_projects}</p>
             </div>
-        `;
+            `;
             return;
         }
 
         container.innerHTML = filtered.map(item => createProjectShowcaseHTML(item.id, item.data)).join('');
+
+        // Smooth staggered reveal - guarantees cards are NEVER stuck at opacity: 0
+        requestAnimationFrame(() => {
+            const cards = container.querySelectorAll('.showcase-card');
+            cards.forEach((card, idx) => {
+                setTimeout(() => {
+                    card.classList.add('is-revealed');
+                }, idx * 60);
+            });
+        });
     }
 
     function createProjectShowcaseHTML(id, p) {
@@ -3159,37 +3387,61 @@
         });
     };
 
-    loadProjects().then(() => {
-        setTimeout(initScrollObserver, 400);
-    });
+    // Instant Render on DOM Ready (0ms latency)
+        renderFilteredProjects();
+        setTimeout(initScrollObserver, 200);
 
-    // Sync Latest Resume (CV) from Firebase Firestore (Base64 or External Link)
-    const syncResumeUrl = async () => {
-        try {
-            const resumeSnap = await getDoc(doc(db, "settings", "resume"));
-            if (resumeSnap.exists()) {
-                const rData = resumeSnap.data();
-                const resumeSrc = rData.data || rData.url;
-                const fileName = rData.fileName || "Mohamed_Solaiman_CV.pdf";
-
-                if (resumeSrc) {
-                    document.querySelectorAll('a[href*="updatedCv.pdf"], .drawer-resume-btn').forEach(btn => {
-                        btn.href = resumeSrc;
-                        if (rData.data) {
-                            btn.setAttribute('download', fileName);
-                            btn.removeAttribute('target');
-                        } else {
-                            btn.target = "_blank";
-                            btn.removeAttribute('download');
-                        }
-                    });
-                }
+        // Resume Sync & Apply (LocalStorage + Firestore REST API)
+        function applyResumeData(rData) {
+            if (!rData) return;
+            const resumeSrc = rData.data || rData.url;
+            const fileName = rData.fileName || "Mohamed_Solaiman_CV.pdf";
+            if (resumeSrc) {
+                document.querySelectorAll('a[href*="updatedCv.pdf"], .drawer-resume-btn').forEach(btn => {
+                    btn.href = resumeSrc;
+                    if (rData.data) {
+                        btn.setAttribute('download', fileName);
+                        btn.removeAttribute('target');
+                    } else {
+                        btn.target = "_blank";
+                        btn.removeAttribute('download');
+                    }
+                });
             }
-        } catch (err) {
-            console.warn("Using local fallback CV:", err);
         }
-    };
-    syncResumeUrl();
+
+        const syncResumeUrl = async () => {
+            // 1. Instant check from local cache
+            try {
+                const cachedResume = localStorage.getItem(CACHE_KEY_RESUME);
+                if (cachedResume) {
+                    applyResumeData(JSON.parse(cachedResume));
+                }
+            } catch (e) {}
+
+            // 2. Background sync from Firestore REST API
+            try {
+                const res = await fetch(FIRESTORE_RESUME_URL);
+                if (res.ok) {
+                    const json = await res.json();
+                    if (json && json.fields) {
+                        const rData = {
+                            data: json.fields.data?.stringValue,
+                            url: json.fields.url?.stringValue,
+                            fileName: json.fields.fileName?.stringValue || "Mohamed_Solaiman_CV.pdf"
+                        };
+                        localStorage.setItem(CACHE_KEY_RESUME, JSON.stringify(rData));
+                        applyResumeData(rData);
+                    }
+                }
+            } catch (err) {
+                console.warn("Resume sync:", err);
+            }
+        };
+
+        // Fire background synchronization
+        syncProjectsBackground();
+        syncResumeUrl();
 
     updateUI();
 

@@ -741,21 +741,31 @@
         <img id="lightbox-img" src="" alt="Full preview">
     </div>
 
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-        import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    <script>
+        // High-Performance Instant Cache & REST Loader
+        const CACHE_KEY_PROJECTS = 'portfolio_projects_cache_v2';
+        const FIRESTORE_BASE_URL = 'https://firestore.googleapis.com/v1/projects/portfolio-9fd63/databases/(default)/documents/projects';
 
-        const firebaseConfig = {
-            apiKey: "AIzaSyAFGihdfZEWJM7iJYh45wRWYCYphVG4-G0",
-            authDomain: "portfolio-9fd63.firebaseapp.com",
-            projectId: "portfolio-9fd63",
-            storageBucket: "portfolio-9fd63.appspot.com",
-            messagingSenderId: "562837517190",
-            appId: "1:562837517190:web:173b5edb9f4ebdafdf7207"
-        };
+        function parseFirestoreValue(v) {
+            if (!v) return null;
+            if (v.stringValue !== undefined) return v.stringValue;
+            if (v.booleanValue !== undefined) return v.booleanValue;
+            if (v.integerValue !== undefined) return parseInt(v.integerValue);
+            if (v.arrayValue !== undefined) return (v.arrayValue.values || []).map(parseFirestoreValue);
+            if (v.mapValue !== undefined) {
+                const res = {};
+                for (let k in v.mapValue.fields) res[k] = parseFirestoreValue(v.mapValue.fields[k]);
+                return res;
+            }
+            return v;
+        }
 
-        const app = initializeApp(firebaseConfig);
-        const db = getFirestore(app);
+        function parseSingleFirestoreDoc(doc) {
+            const fields = doc.fields || {};
+            const data = {};
+            for (let k in fields) data[k] = parseFirestoreValue(fields[k]);
+            return data;
+        }
 
         const translations = {
             en: {
@@ -830,14 +840,45 @@
 
             if (!id) return;
 
+            // 1. Instant Render from Cache (0ms latency!)
+            let cachedProject = null;
             try {
-                const docSnap = await getDoc(doc(db, "projects", id));
-                if (!docSnap.exists()) {
-                    container.innerHTML = "<h2>Project not found.</h2>";
+                const raw = localStorage.getItem(CACHE_KEY_PROJECTS);
+                if (raw) {
+                    const list = JSON.parse(raw);
+                    const found = list.find(item => item.id === id);
+                    if (found && found.data) {
+                        cachedProject = found.data;
+                        renderDetails(cachedProject);
+                    }
+                }
+            } catch (e) {
+                console.warn("Could not read cached project:", e);
+            }
+
+            // 2. Background fresh fetch via Firestore REST API (no 500KB JS library)
+            try {
+                const res = await fetch(`${FIRESTORE_BASE_URL}/${id}`);
+                if (!res.ok) {
+                    if (!cachedProject) {
+                        container.innerHTML = "<h2>Project not found.</h2>";
+                    }
                     return;
                 }
+                const json = await res.json();
+                const freshData = parseSingleFirestoreDoc(json);
+                renderDetails(freshData);
+            } catch (err) {
+                console.warn("Error fetching project details:", err);
+                if (!cachedProject) {
+                    container.innerHTML = "<h2>Failed to load project details. Please check your connection.</h2>";
+                }
+            }
+        }
 
-                const p = docSnap.data();
+        function renderDetails(p) {
+            const container = document.getElementById('details-content');
+            if (!container || !p) return;
 
                 // Localization Logic
                 const appName = currentLang === 'ar' && p.appName_ar ? p.appName_ar : (p.appName || p.name);
@@ -959,10 +1000,6 @@
                     document.getElementById('lightbox-img').src = src;
                     lightbox.style.display = 'flex';
                 };
-
-            } catch (error) {
-                container.innerHTML = "<h2>Error loading project.</h2>";
-            }
         }
 
         function formatVideoUrl(url) {
