@@ -724,7 +724,8 @@
                 <button class="control-btn theme-toggle" title="Toggle Theme"><i class="fas fa-moon"></i></button>
                 <button class="control-btn lang-switch" onclick="toggleLanguage()">AR</button>
                 <a href="index.html" class="back-nav-btn" title="Back to Projects">
-                    <i class="fas fa-arrow-left"></i> <span class="back-text" data-i18n="back_to_projects">Back to Projects</span>
+                    <i class="fas fa-arrow-left"></i> <span class="back-text" data-i18n="back_to_projects">Back to
+                        Projects</span>
                 </a>
             </div>
         </div>
@@ -880,19 +881,19 @@
             const container = document.getElementById('details-content');
             if (!container || !p) return;
 
-                // Localization Logic
-                const appName = currentLang === 'ar' && p.appName_ar ? p.appName_ar : (p.appName || p.name);
-                const problem = currentLang === 'ar' && p.problem_ar ? p.problem_ar : (p.problem || 'Not specified');
-                const solution = currentLang === 'ar' && p.solution_ar ? p.solution_ar : (p.solution || 'Not specified');
-                const tagline = currentLang === 'ar' && p.tagline_ar ? p.tagline_ar : (p.tagline || '');
+            // Localization Logic
+            const appName = currentLang === 'ar' && p.appName_ar ? p.appName_ar : (p.appName || p.name);
+            const problem = currentLang === 'ar' && p.problem_ar ? p.problem_ar : (p.problem || 'Not specified');
+            const solution = currentLang === 'ar' && p.solution_ar ? p.solution_ar : (p.solution || 'Not specified');
+            const tagline = currentLang === 'ar' && p.tagline_ar ? p.tagline_ar : (p.tagline || '');
 
-                const tags = p.techStack ? p.techStack.split(',').map(tag => `<span class="tag">${tag.trim()}</span>`).join('') : '';
+            const tags = p.techStack ? p.techStack.split(',').map(tag => `<span class="tag">${tag.trim()}</span>`).join('') : '';
 
-                let allImages = [];
-                if (p.coverImage) allImages.push(p.coverImage);
-                if (p.screenshots && Array.isArray(p.screenshots)) allImages = [...allImages, ...p.screenshots];
+            let allImages = [];
+            if (p.coverImage) allImages.push(p.coverImage);
+            if (p.screenshots && Array.isArray(p.screenshots)) allImages = [...allImages, ...p.screenshots];
 
-                container.innerHTML = `
+            container.innerHTML = `
                     <div class="project-hero">
                         <div class="badge-group">
                             <span class="badge">${p.category || 'Mobile App'}</span>
@@ -989,17 +990,17 @@
                     </div>
                 `;
 
-                window.switchImage = (src, thumbEl) => {
-                    document.getElementById('current-img').src = src;
-                    document.querySelectorAll('.thumbnail').forEach(t => t.classList.remove('active'));
-                    thumbEl.classList.add('active');
-                };
+            window.switchImage = (src, thumbEl) => {
+                document.getElementById('current-img').src = src;
+                document.querySelectorAll('.thumbnail').forEach(t => t.classList.remove('active'));
+                thumbEl.classList.add('active');
+            };
 
-                window.openLightbox = (src) => {
-                    const lightbox = document.getElementById('lightbox');
-                    document.getElementById('lightbox-img').src = src;
-                    lightbox.style.display = 'flex';
-                };
+            window.openLightbox = (src) => {
+                const lightbox = document.getElementById('lightbox');
+                document.getElementById('lightbox-img').src = src;
+                lightbox.style.display = 'flex';
+            };
         }
 
         function formatVideoUrl(url) {
@@ -1012,9 +1013,9 @@
             if (!url) return false;
             const clean = url.trim().toLowerCase();
             return clean.includes('youtube.com') ||
-                   clean.includes('youtu.be') ||
-                   clean.includes('vimeo.com') ||
-                   /\.(mp4|webm|mov|avi)(\?|$)/i.test(clean);
+                clean.includes('youtu.be') ||
+                clean.includes('vimeo.com') ||
+                /\.(mp4|webm|mov|avi)(\?|$)/i.test(clean);
         }
 
         updateUI();
