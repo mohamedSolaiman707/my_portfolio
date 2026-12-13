@@ -3379,12 +3379,21 @@
                     entry.target.classList.add('is-revealed');
                 }
             });
-        }, { threshold: 0.08 });
+        }, { threshold: 0, rootMargin: '0px 0px -40px 0px' });
 
         document.querySelectorAll('section, .service-card-modern, .process-card, .matrix-domain-card, .showcase-card, .impact-stats-card').forEach(el => {
             el.classList.add('reveal-on-scroll');
             observer.observe(el);
         });
+
+        // Safety net: never leave on-screen content stuck invisible
+        setTimeout(() => {
+            document.querySelectorAll('.reveal-on-scroll:not(.is-revealed)').forEach(el => {
+                if (el.getBoundingClientRect().top < window.innerHeight) {
+                    el.classList.add('is-revealed');
+                }
+            });
+        }, 1200);
     };
 
     // Instant Render on DOM Ready (0ms latency)
