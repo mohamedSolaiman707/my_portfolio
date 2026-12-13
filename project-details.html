@@ -887,7 +887,7 @@
             const solution = currentLang === 'ar' && p.solution_ar ? p.solution_ar : (p.solution || 'Not specified');
             const tagline = currentLang === 'ar' && p.tagline_ar ? p.tagline_ar : (p.tagline || '');
 
-            const tags = p.techStack ? p.techStack.split(',').map(tag => `<span class="tag">${tag.trim()}</span>`).join('') : '';
+            const tags = p.techStack ? p.techStack.split(/[,|]/).map(tag => `<span class="tag">${tag.trim()}</span>`).join('') : '';
 
             let allImages = [];
             if (p.coverImage) allImages.push(p.coverImage);

@@ -3248,27 +3248,8 @@
         const platforms = p.platforms || 'Android / iOS';
 
         const techArray = p.techStack ? p.techStack.split(/[,|]/).map(t => t.trim()).filter(Boolean) : ['Flutter', 'Dart', 'BLoC'];
-        const techPills = techArray.map(t => `<span class="tech-capsule">${t}</span>`).join('');
+        const techPills = techArray.slice(0, 5).map(t => `<span class="tech-capsule">${t}</span>`).join('');
 
-        const stackLower = (p.techStack || '').toLowerCase() + ' ' + (p.platforms || '').toLowerCase();
-        const isWebProject = /next|react|vue|angular|web|node|typescript/.test(stackLower) && !stackLower.includes('flutter');
-        const metricBadges = isWebProject ? `
-                    <div class="metric-badge">
-                        <i class="fa-solid fa-gauge-high"></i>
-                        <span>SEO-Ready & Fast Loading</span>
-                    </div>
-                    <div class="metric-badge">
-                        <i class="fa-solid fa-shield-halved"></i>
-                        <span>Secure Server-Side Logic</span>
-                    </div>` : `
-                    <div class="metric-badge">
-                        <i class="fa-solid fa-gauge-high"></i>
-                        <span>60 FPS Native Performance</span>
-                    </div>
-                    <div class="metric-badge">
-                        <i class="fa-solid fa-shield-halved"></i>
-                        <span>BLoC Clean Architecture</span>
-                    </div>`;
 
         const coverImg = p.coverImage || p.imageUrl || 'https://images.unsplash.com/photo-1551650975-87deedd944c3?w=600&auto=format&fit=crop&q=80';
 
@@ -3308,13 +3289,8 @@
                 <h3 class="showcase-title">${appName}</h3>
                 <p class="showcase-tagline">${tagline}</p>
 
-                ${summaryBox}
-
                 <div class="showcase-tech-tags">
                     ${techPills}
-                </div>
-
-                <div class="showcase-metrics">${metricBadges}
                 </div>
 
                 <div class="showcase-actions">
